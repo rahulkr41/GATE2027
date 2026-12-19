@@ -1,0 +1,14 @@
+{
+  "name": "gate-2027-ee",
+  "version": "4.6.0",
+  "private": true,
+  "description": "Personal GATE 2027 Electrical Engineering AI Learning & Performance Platform (Cloudflare Workers + D1 + Workers AI)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute gate-2027-ee-db --remote --file=migrations/0001_schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
