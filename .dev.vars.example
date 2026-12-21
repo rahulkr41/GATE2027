@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local Wrangler development (NEVER commit .dev.vars)
+ACCESS_KEY=replace-with-a-strong-passphrase
+GEMINI_API_KEY=
+GEMINI_KEY_POOL=[]
+GEMINI_MODEL=gemini-3.5-flash-lite
+NVIDIA_API_KEY=
+NVIDIA_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
+CONFIG_ENC_KEY=
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_ANON_JWT=
+GATE_BRIDGE_SECRET=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=

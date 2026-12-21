@@ -1,0 +1,15 @@
+{
+  "name": "gate-2027-ee-platform",
+  "version": "5.0.0",
+  "private": false,
+  "description": "AI-powered GATE 2027 Electrical Engineering learning platform, PYQ analyzer, micro-question builder, and performance tracker on Cloudflare Workers.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check:worker": "node -e \"const fs=require('fs'),cp=require('child_process'),os=require('os'),p=require('path');const d=fs.mkdtempSync(p.join(os.tmpdir(),'g27-'));for(const f of fs.readdirSync('worker').filter(x=>x.endsWith('.js'))){const t=p.join(d,f.replace(/\\.js$/,'.mjs'));fs.copyFileSync(p.join('worker',f),t);cp.execFileSync(process.execPath,['--check',t],{stdio:'inherit'});}fs.rmSync(d,{recursive:true,force:true});console.log('All worker modules valid.');\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

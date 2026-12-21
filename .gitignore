@@ -1,0 +1,55 @@
+# Dependencies & build output
+node_modules/
+.wrangler/
+dist/
+build/
+.cache/
+coverage/
+
+# Environment variables, secrets & keys (NEVER commit)
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*secret*
+*credential*
+*.csv
+
+# Live deployment config with personal resource IDs
+wrangler.jsonc
+wrangler.toml
+!wrangler.example.jsonc
+
+# Private databases, backups, dumps & personal study documents
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.bak
+backups/
+*.zip
+*.tar.gz
+*.pdf
+PYQs/
+Notes/
+Syllabus/
+uploads/
+
+# Logs, editor & OS metadata
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.agent/
+
+# Explicitly allow safe templates
+!.env.example
+!.dev.vars.example

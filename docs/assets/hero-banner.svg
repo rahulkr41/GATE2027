@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="GATE 2027 EE AI Learning &amp; Performance Platform">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1a"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="74%" r="46%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020617" flood-opacity="0.65"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glow2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="19.5" fill="none" stroke="#334155" stroke-opacity="0.7"/>
+
+  <!-- Subtle animated AC sinusoidal waveform -->
+  <path d="M 40 310 Q 115 268 190 310 T 340 310 T 490 310 T 640 310 T 790 310 T 940 310 T 1090 310 T 1200 310" fill="none" stroke="url(#accent)" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="10 6">
+    <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="2.6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 40 310 Q 115 348 190 310 T 340 310 T 490 310 T 640 310 T 790 310 T 940 310 T 1090 310 T 1200 310" fill="none" stroke="#818cf8" stroke-width="1.4" stroke-opacity="0.22"/>
+
+  <!-- Left Title Block -->
+  <g transform="translate(64, 72)">
+    <rect width="232" height="28" rx="14" fill="#0ea5e9" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <circle cx="16" cy="14" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="29" y="18.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#bae6fd" letter-spacing="0.6">V5.0 · MULTI-BACKEND EDGE AI</text>
+
+    <text x="0" y="84" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="48" font-weight="800" fill="#f8fafc" letter-spacing="-1.2">GATE 2027 EE</text>
+    <text x="0" y="128" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="url(#accent)" letter-spacing="-0.4">AI Learning &amp; Performance Platform</text>
+
+    <text x="0" y="166" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#94a3b8">
+      Decompose Electrical Engineering PYQs into 20+ connected micro-questions,
+    </text>
+    <text x="0" y="189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#94a3b8">
+      track real-time mastery, and study with a token-optimized RAG AI Tutor.
+    </text>
+
+    <!-- Tech pills -->
+    <g transform="translate(0, 214)" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#cbd5e1">
+      <rect x="0" y="0" width="136" height="26" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="68" y="17" text-anchor="middle">Cloudflare Workers</text>
+      <rect x="146" y="0" width="94" height="26" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="193" y="17" text-anchor="middle">D1 + KV Cache</text>
+      <rect x="250" y="0" width="114" height="26" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="307" y="17" text-anchor="middle">Supabase Mirror</text>
+      <rect x="374" y="0" width="128" height="26" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="438" y="17" text-anchor="middle">Gemini · NIM · AI</text>
+    </g>
+  </g>
+
+  <!-- Right Floating Glassmorphic Feature Cards (3D-layered feel) -->
+  <g transform="translate(730, 48)" filter="url(#shadow)">
+    <!-- Back card -->
+    <rect x="180" y="18" width="214" height="118" rx="14" fill="url(#cardBg)" stroke="#334155"/>
+    <text x="198" y="45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="0.6">DUAL COUNTDOWN</text>
+    <circle cx="232" cy="88" r="24" fill="none" stroke="#1e293b" stroke-width="6"/>
+    <circle cx="232" cy="88" r="24" fill="none" stroke="#22d3ee" stroke-width="6" stroke-dasharray="110 151" stroke-linecap="round" transform="rotate(-90 232 88)"/>
+    <text x="232" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#e2e8f0">Jan 31</text>
+    <circle cx="318" cy="88" r="24" fill="none" stroke="#1e293b" stroke-width="6"/>
+    <circle cx="318" cy="88" r="24" fill="none" stroke="#818cf8" stroke-width="6" stroke-dasharray="126 151" stroke-linecap="round" transform="rotate(-90 318 88)"/>
+    <text x="318" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#e2e8f0">Feb 07</text>
+
+    <!-- Top-left card -->
+    <rect x="0" y="0" width="204" height="126" rx="14" fill="url(#cardBg)" stroke="#0ea5e9" stroke-opacity="0.55"/>
+    <text x="18" y="27" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#7dd3fc" letter-spacing="0.6">MICRO-PATH ENGINE</text>
+    <text x="18" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">L1 → L7</text>
+    <text x="18" y="74" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">20+ connected steps / PYQ</text>
+    <g transform="translate(18, 92)">
+      <rect x="0" y="0" width="168" height="8" rx="4" fill="#1e293b"/>
+      <rect x="0" y="0" width="128" height="8" rx="4" fill="url(#accent)">
+        <animate attributeName="width" values="92;148;92" dur="5s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="8" cy="20" r="4" fill="#22d3ee"/>
+      <circle cx="38" cy="20" r="4" fill="#38bdf8"/>
+      <circle cx="68" cy="20" r="4" fill="#818cf8"/>
+      <circle cx="98" cy="20" r="4" fill="#a78bfa"/>
+      <circle cx="128" cy="20" r="4" fill="#34d399"/>
+      <line x1="12" y1="20" x2="124" y2="20" stroke="#475569" stroke-width="1.5"/>
+    </g>
+
+    <!-- Bottom foreground card -->
+    <rect x="44" y="148" width="350" height="114" rx="14" fill="url(#cardBg)" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="64" y="175" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#6ee7b7" letter-spacing="0.6">EFFICIENCY FORMULA &amp; ANALYTICS</text>
+    <g transform="translate(64, 192)">
+      <rect x="0" y="0" width="70" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="35" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#22d3ee">50%</text>
+      <text x="35" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#94a3b8">Accuracy</text>
+
+      <rect x="80" y="0" width="70" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="115" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#818cf8">25%</text>
+      <text x="115" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#94a3b8">Speed</text>
+
+      <rect x="160" y="0" width="70" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="195" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#a78bfa">15%</text>
+      <text x="195" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#94a3b8">1st Try</text>
+
+      <rect x="240" y="0" width="70" height="50" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="275" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#34d399">10%</text>
+      <text x="275" y="40" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#94a3b8">No Hint</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+{
+  "name": "gate-2027-ee",
+  "main": "worker/worker.js",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "your-primary-d1-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "binding": "DB_BANK",
+      "database_name": "your-bank-shard-d1-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "binding": "DB_LOGS",
+      "database_name": "your-logs-shard-d1-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "GATE_CACHE",
+      "id": "your-kv-namespace-id"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "NVIDIA_MODEL": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "SUPABASE_URL": "https://your-project-ref.supabase.co"
+  }
+}

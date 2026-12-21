@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="Multi-Backend Edge Architecture Diagram">
+  <defs>
+    <linearGradient id="abg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090f1e"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#020617" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <rect width="1120" height="420" rx="18" fill="url(#abg)" stroke="#334155"/>
+  <text x="44" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#f8fafc">Multi-Backend Edge &amp; AI Failover Architecture</text>
+  <text x="44" y="66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Tiered read caching · Sharded D1 storage · Cross-vendor Postgres mirror · 1-minute incremental sync · Round-robin AI routing</text>
+
+  <!-- Animated connectors -->
+  <g stroke-width="2" fill="none" stroke-dasharray="8 5">
+    <path d="M 190 212 L 260 212" stroke="#22d3ee"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1.8s" repeatCount="indefinite"/></path>
+    <path d="M 450 212 L 515 212" stroke="#38bdf8"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1.8s" repeatCount="indefinite"/></path>
+    <!-- Worker to Right tier -->
+    <path d="M 715 168 L 785 108" stroke="#34d399"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="2.1s" repeatCount="indefinite"/></path>
+    <path d="M 715 202 L 785 202" stroke="#818cf8"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="2.1s" repeatCount="indefinite"/></path>
+    <path d="M 715 236 L 785 304" stroke="#f59e0b"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="2.1s" repeatCount="indefinite"/></path>
+  </g>
+
+  <!-- Column 1: Client SPA -->
+  <g transform="translate(36, 152)" filter="url(#glow)">
+    <rect width="154" height="120" rx="14" fill="#1e293b" stroke="#22d3ee" stroke-opacity="0.7"/>
+    <text x="77" y="34" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#22d3ee">CLIENT SPA</text>
+    <text x="77" y="58" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Responsive Web UI</text>
+    <text x="77" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94a3b8">Tailwind · Chart.js</text>
+    <text x="77" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94a3b8">KaTeX · PDF.js</text>
+  </g>
+
+  <!-- Column 2: 4-Layer Cache Shield -->
+  <g transform="translate(260, 102)" filter="url(#glow)">
+    <rect width="190" height="220" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.65"/>
+    <text x="95" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">READ CACHE SHIELD</text>
+    <rect x="16" y="42" width="158" height="34" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="95" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">L1 · Isolate RAM</text>
+    <rect x="16" y="84" width="158" height="34" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="95" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">L2 · Edge Cache API</text>
+    <rect x="16" y="126" width="158" height="34" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="95" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">L3 · Upstash Redis*</text>
+    <rect x="16" y="168" width="158" height="34" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="95" y="189" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#e2e8f0">L4 · Workers KV</text>
+  </g>
+
+  <!-- Column 3: Worker Hub -->
+  <g transform="translate(515, 118)" filter="url(#glow)">
+    <rect width="200" height="188" rx="14" fill="#172036" stroke="#818cf8" stroke-width="1.6"/>
+    <text x="100" y="30" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#a5b4fc">CLOUDFLARE WORKER</text>
+    <text x="100" y="54" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">API &amp; Orchestrator</text>
+    <text x="20" y="84" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cbd5e1">• Auth (env.ACCESS_KEY)</text>
+    <text x="20" y="104" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cbd5e1">• Domain-Epoch Invalidation</text>
+    <text x="20" y="124" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cbd5e1">• Circuit Breakers &amp; Outbox</text>
+    <text x="20" y="144" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#cbd5e1">• Delta Writes (INSERT IGNORE)</text>
+    <rect x="20" y="156" width="160" height="22" rx="6" fill="#312e81"/>
+    <text x="100" y="171" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#e0e7ff">Cron: * * * * * (1 min)</text>
+  </g>
+
+  <!-- Column 4 Top: D1 Shards -->
+  <g transform="translate(785, 62)" filter="url(#glow)">
+    <rect width="298" height="92" rx="12" fill="#1e293b" stroke="#34d399" stroke-opacity="0.7"/>
+    <text x="18" y="26" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#34d399">SHARDED D1 (SQLITE AT EDGE)</text>
+    <text x="18" y="50" font-family="JetBrains Mono, monospace" font-size="11" fill="#f1f5f9">DB (Primary) · DB_BANK · DB_LOGS</text>
+    <text x="18" y="72" font-family="Inter, Arial, sans-serif" font-size="11" fill="#94a3b8">Sessions, attempts, PYQ bank &amp; logs isolated</text>
+  </g>
+
+  <!-- Column 4 Middle: Supabase Mirror -->
+  <g transform="translate(785, 168)" filter="url(#glow)">
+    <rect width="298" height="92" rx="12" fill="#1e293b" stroke="#818cf8" stroke-opacity="0.7"/>
+    <text x="18" y="26" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#a5b4fc">EXTERNAL POSTGRES MIRROR</text>
+    <text x="18" y="50" font-family="JetBrains Mono, monospace" font-size="11" fill="#f1f5f9">Supabase + Edge Bridge Function</text>
+    <text x="18" y="72" font-family="Inter, Arial, sans-serif" font-size="11" fill="#94a3b8">RLS-locked · Chat history primary + backup</text>
+  </g>
+
+  <!-- Column 4 Bottom: Multi-Model AI -->
+  <g transform="translate(785, 274)" filter="url(#glow)">
+    <rect width="298" height="104" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <text x="18" y="26" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fbbf24">MULTI-PROVIDER AI ROUTER</text>
+    <text x="18" y="50" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#f1f5f9">1. Google Gemini Key Pool (Round-Robin)</text>
+    <text x="18" y="69" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#f1f5f9">2. NVIDIA NIM  →  3. Custom AES Keys*</text>
+    <text x="18" y="88" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#cbd5e1">4. Cloudflare Workers AI (Final Fallback)</text>
+  </g>
+
+  <text x="44" y="394" font-family="Inter, Arial, sans-serif" font-size="11" fill="#64748b">* Optional configurable layers via environment secrets. Auto-failover protects uptime on HTTP 429/503 or provider outages.</text>
+</svg>
