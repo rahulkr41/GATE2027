@@ -44,17 +44,23 @@ Set-Content -Path $LockFile -Value $PID -ErrorAction SilentlyContinue
 
 try {
   # Check if working tree has changes
-  $statusOut = & $GitExe status --porcelain
+  $prevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  $statusOut = & $GitExe status --porcelain 2>$null
+  $ErrorActionPreference = $prevEap
   $hasChanges = -not [string]::IsNullOrWhiteSpace(($statusOut -join "`n"))
 
   if (-not $hasChanges) {
     # Check if there are unpushed commits ahead of upstream
     $ahead = 0
+    $ErrorActionPreference = "Continue"
     $upstream = & $GitExe rev-parse --abbrev-ref --symbolic-full-name "@{u}" 2>$null
-    if ($LASTEXITCODE -eq 0 -and $upstream) {
+    $upCode = $LASTEXITCODE
+    if ($upCode -eq 0 -and $upstream) {
       $aheadRaw = & $GitExe rev-list --count "@{u}..HEAD" 2>$null
       if ($LASTEXITCODE -eq 0) { $ahead = [int]($aheadRaw | Select-Object -First 1) }
     }
+    $ErrorActionPreference = $prevEap
     if ($ahead -eq 0) {
       Write-SyncLog "INFO" "Working tree clean and up to date. Nothing to sync."
       exit 0
@@ -159,13 +165,20 @@ try {
 
   # 5. Pull --rebase --autostash before push (conflict-safe, NEVER --force)
   if (-not $SkipPull) {
+    $ErrorActionPreference = "Continue"
     & $GitExe fetch origin $branch 2>$null
     $remoteExists = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = $prevEap
     if ($remoteExists) {
-      & $GitExe pull --rebase --autostash origin $branch
-      if ($LASTEXITCODE -ne 0) {
+      $ErrorActionPreference = "Continue"
+      & $GitExe pull --rebase --autostash origin $branch 2>&1 | Out-Null
+      $pullCode = $LASTEXITCODE
+      $ErrorActionPreference = $prevEap
+      if ($pullCode -ne 0) {
         Write-SyncLog "ERROR" "Rebase conflict detected! Aborting rebase safely..."
+        $ErrorActionPreference = "Continue"
         & $GitExe rebase --abort 2>$null
+        $ErrorActionPreference = $prevEap
         $conflictBranch = "conflict/" + (Get-Date).ToString("yyyyMMdd-HHmmss")
         & $GitExe branch $conflictBranch
         Write-SyncLog "ERROR" "Your local work is preserved on branch '$conflictBranch'. Resolve manually before resuming auto-sync."
@@ -182,8 +195,11 @@ try {
       Write-SyncLog "WARN" "Retrying push in $($delays[$i])s (attempt $($i + 1)/$($delays.Count))..."
       Start-Sleep -Seconds $delays[$i]
     }
+    $ErrorActionPreference = "Continue"
     $pushOut = & $GitExe push -u origin $branch 2>&1
-    if ($LASTEXITCODE -eq 0) {
+    $pushCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($pushCode -eq 0) {
       $pushed = $true
       break
     }
