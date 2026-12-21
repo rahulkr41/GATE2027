@@ -1,0 +1,44 @@
+{
+  "name": "gate-2027-ee",
+  "main": "worker/worker.js",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gate-2027-ee-db",
+      "database_id": "e45dc9ba-85b9-4f9e-828a-f3adce2e27a7"
+    },
+    {
+      "binding": "DB_BANK",
+      "database_name": "gate-2027-ee-bank",
+      "database_id": "ce5555d5-bdf3-414b-8bbf-f362be842c7f"
+    },
+    {
+      "binding": "DB_LOGS",
+      "database_name": "gate-2027-ee-logs",
+      "database_id": "1e51e80e-4d64-402e-b19e-2aca6300f4df"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "GATE_CACHE",
+      "id": "3eaadcfadf6047e88d15d8c3d15541fe"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "NVIDIA_MODEL": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "SUPABASE_URL": "https://iznvlvflxgdohimswxqz.supabase.co"
+  }
+}

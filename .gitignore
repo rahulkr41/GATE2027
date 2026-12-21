@@ -1,0 +1,42 @@
+# Dependencies & build artifacts
+node_modules/
+.wrangler/
+dist/
+.cache/
+
+# Secrets & environment files (NEVER commit)
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+*credential*
+*.csv
+
+# Backups, database dumps & raw study PDFs
+backups/
+*.zip
+*.tar.gz
+*.sql.bak
+*.db
+*.sqlite
+*.sqlite3
+PYQs/
+Notes/
+Syllabus/
+*.pdf
+
+# Logs & OS junk
+*.log
+.git/auto-sync.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Allow example templates explicitly
+!.dev.vars.example
+!.env.example
