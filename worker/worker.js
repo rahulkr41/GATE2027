@@ -873,11 +873,11 @@ export default {
       }
 
       if (path === "/demo-client.js") {
-        return new Response(DEMO_CLIENT_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+        return new Response(DEMO_CLIENT_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-cache, max-age=0, must-revalidate" } });
       }
 
       const html = await renderApp(db);
-      return new Response(html, { headers: { "Content-Type":"text/html; charset=utf-8" } });
+      return new Response(html, { headers: { "Content-Type":"text/html; charset=utf-8", "Cache-Control":"no-store" } });
     } catch (err) {
       console.log(JSON.stringify({ type:"worker_error", path, message: err?.message || String(err) }));
       return json({ error: err?.message || "Internal server error" }, 500);

@@ -48,7 +48,7 @@
     <circle cx="16" cy="14" r="4" fill="#34d399">
       <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="29" y="18.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#bae6fd" letter-spacing="0.6">V5.0 · MULTI-BACKEND EDGE AI</text>
+    <text x="29" y="18.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#bae6fd" letter-spacing="0.6">V5.2 · VISITOR DEMO &amp; EDGE AI</text>
 
     <text x="0" y="84" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="48" font-weight="800" fill="#f8fafc" letter-spacing="-1.2">GATE 2027 EE</text>
     <text x="0" y="128" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="url(#accent)" letter-spacing="-0.4">AI Learning &amp; Performance Platform</text>
