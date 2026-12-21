@@ -6,6 +6,13 @@
 
 $ErrorActionPreference = "Stop"
 
+# Ensure Git and GitHub CLI directories are on PATH (for shells started before install)
+foreach ($p in @("C:\Program Files\Git\cmd", "C:\Program Files\GitHub CLI")) {
+  if ((Test-Path $p) -and ($env:PATH -notlike "*$p*")) {
+    $env:PATH = "$p;$env:PATH"
+  }
+}
+
 # Resolve git executable even when PATH wasn't refreshed yet
 $GitCmd = Get-Command git -ErrorAction SilentlyContinue
 if ($GitCmd) {

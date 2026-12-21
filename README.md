@@ -3,6 +3,7 @@
 Private personal preparation platform for **GATE 2027 Electrical Engineering (EE)**.
 
 - **Live URL**: https://gate-2027-ee.pages.dev
+- **GitHub Repository (Private)**: https://github.com/rahulkr41/GATE2027
 - **Exam Date**: 7 February 2027
 - **Preparation Deadline**: 31 January 2027
 - **Access Control**: Secret access key gate (account creation disabled)
