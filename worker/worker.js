@@ -1,3 +1,5 @@
+import { handleDemoRoute } from "./demo.js";
+import { DEMO_CLIENT_JS } from "./demo_client.js";
 import { handleAiAdmin, getCustomAiEntries } from "./ai_admin.js";
 import { cachedFetch, bumpEpoch, bankRead, logsRead, logsWrite, flushOutbox, getSystemBackendsReport, getCacheStats, supabaseBridge, isSupabaseConfigured, runOneMinuteSync, getSyncMeta, chatList, chatCreate, chatMessages, chatAppendPair, chatDelete } from "./backends.js";
 import { handlePyqApi } from "./pyq_api.js";
@@ -338,6 +340,12 @@ export default {
 
       if (path === "/api/auth/me") {
         return json({ user: await getSessionUser(db, request) });
+      }
+
+      if (path.startsWith("/api/demo/")) {
+        const demoRes = await handleDemoRoute({ path, method, request, env, isHttps, json });
+        if (demoRes) return demoRes;
+        return json({ error: "Demo route not found" }, 404);
       }
 
       if (path.startsWith("/api/")) {
@@ -862,6 +870,10 @@ export default {
         }
 
         return json({ error:"API route not found" }, 404);
+      }
+
+      if (path === "/demo-client.js") {
+        return new Response(DEMO_CLIENT_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
       const html = await renderApp(db);

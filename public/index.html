@@ -632,7 +632,13 @@
         "<input id=\"secret-key\" name=\"secretKey\" type=\"password\" required autocomplete=\"off\" placeholder=\"Enter secret key\" class=\"w-full h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500\" />" +
         (state.authError ? "<div class=\"rounded-xl bg-rose-500/10 border border-rose-500/30 px-3 py-2 text-xs text-rose-700 dark:text-rose-300 font-medium\">" + esc(state.authError) + "</div>" : "") +
         "<button id=\"unlock-btn\" type=\"submit\" class=\"w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors\">Unlock Platform</button></form>" +
+        (state.demoNotice ? "<div class=\"mt-3 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 font-medium text-center\">" + esc(state.demoNotice) + "</div>" : "") +
+        "<div class=\"my-4 flex items-center gap-3 text-[11px] text-slate-400\"><span class=\"flex-1 h-px bg-slate-200 dark:bg-slate-800\"></span><span>OR</span><span class=\"flex-1 h-px bg-slate-200 dark:bg-slate-800\"></span></div>" +
+        "<button id=\"visitor-demo-btn\" type=\"button\" class=\"w-full h-11 rounded-xl border-2 border-indigo-500/35 bg-indigo-500/5 hover:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-sm font-semibold transition-colors flex items-center justify-center gap-2\"><span>&#128075;</span><span>Are you a Visitor? Try 5-Min Demo</span></button>" +
+        "<p class=\"text-[11px] text-slate-400 text-center mt-2\">Isolated sample data &middot; No account needed &middot; Auto-expires in 5 min</p>" +
         "<div class=\"mt-5 flex justify-center\"><button type=\"button\" data-action=\"toggle-theme\" class=\"text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white\">Switch to " + (state.theme === "dark" ? "Light" : "Dark") + " Mode</button></div></div></div></div>";
+      var vBtn = document.getElementById("visitor-demo-btn");
+      if (vBtn) vBtn.addEventListener("click", function () { vBtn.disabled = true; vBtn.textContent = "Launching 5-min demo..."; state.demoNotice = ""; if (window.GateVisitorDemo) window.GateVisitorDemo.start(); });
       document.getElementById("unlock-form").addEventListener("submit", function (e) {
         e.preventDefault();
         var k = document.getElementById("secret-key").value.trim();
@@ -2219,8 +2225,10 @@
       else if (e.key === "ArrowLeft" && state.learnIdx > 0) { state.learnIdx--; saveLearnIdx(state.activePyqId || (state.microPyqInfo && state.microPyqInfo.id), state.learnIdx); refreshMicroDisplay(); }
     });
 
-    api("/api/auth/me").then(function (r) { state.user = r.user || null; state.loading = false; render(); }).catch(function () { state.loading = false; render(); });
+    window.__gateReturnToLogin = function (msg) { state.user = null; state.loading = false; state.demoNotice = msg || ""; renderGate(); };
+    api("/api/auth/me").then(function (r) { state.user = r.user || null; state.loading = false; if (state.user || !window.GateVisitorDemo) { render(); return; } window.GateVisitorDemo.checkBoot(function (wasExpired) { state.demoNotice = wasExpired ? "Your 5-minute visitor demo session expired. Temporary data has been cleared." : ""; render(); }); }).catch(function () { state.loading = false; if (window.GateVisitorDemo) window.GateVisitorDemo.checkBoot(function (wasExpired) { state.demoNotice = wasExpired ? "Your 5-minute visitor demo session expired. Temporary data has been cleared." : ""; render(); }); else render(); });
   })();
   </script>
+  <script src="/demo-client.js"></script>
 </body>
 </html>
